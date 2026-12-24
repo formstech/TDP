@@ -62,7 +62,7 @@ body{
 /* Cabecera con barra tricolor Artexa */
 .brand-header{
   position:relative;
-  padding:28px 26px 22px;
+  padding:34px 26px 22px;
   background:linear-gradient(180deg, #ffffff 0%, #fafcfb 100%);
   border-bottom:1px solid var(--line);
   text-align:center;
@@ -76,34 +76,10 @@ body{
   background:linear-gradient(90deg, #1b7f37 0%, #44b749 68%, #c92027 68%, #c92027 100%);
 }
 
-.top-bar-meta{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin-bottom:18px;
-}
-
-.status-chip{
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  padding:5px 12px;
-  border-radius:999px;
-  background:var(--green-soft);
-  color:var(--green-dark);
-  font-size:0.71rem;
-  font-weight:700;
-}
-
-.status-chip .dot{
-  width:7px;height:7px;
-  border-radius:50%;
-  background:var(--green);
-  box-shadow:0 0 0 3px rgba(30,142,62,0.2);
-  animation:pulseDot 2s infinite;
-}
-
 .share-pill{
+  position:absolute;
+  top:18px;
+  right:18px;
   border:1px solid var(--line);
   background:#ffffff;
   color:var(--ink-soft);
@@ -127,7 +103,7 @@ body{
 .logo-stage{
   width:100%;
   max-width:340px;
-  margin:4px auto 12px;
+  margin:6px auto 12px;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -150,31 +126,7 @@ body{
 
 /* Cuerpo */
 .card-body{
-  padding:26px 26px 22px;
-}
-
-.headline{
-  text-align:center;
-  margin-bottom:22px;
-}
-
-.headline h1{
-  font-size:1.48rem;
-  font-weight:800;
-  line-height:1.2;
-  letter-spacing:-0.5px;
-  color:var(--ink);
-  margin-bottom:10px;
-}
-
-.headline h1 span{
-  color:var(--green);
-}
-
-.headline p{
-  font-size:0.87rem;
-  line-height:1.6;
-  color:var(--muted);
+  padding:24px 26px 20px;
 }
 
 /* Metodología conectada */
@@ -183,7 +135,7 @@ body{
   border:1px solid var(--line);
   border-radius:22px;
   padding:16px 14px;
-  margin-bottom:22px;
+  margin-bottom:20px;
 }
 
 .workflow-title{
@@ -538,10 +490,6 @@ body{
   from{opacity:0;transform:translateY(16px);}
   to{opacity:1;transform:translateY(0);}
 }
-@keyframes pulseDot{
-  0%,100%{opacity:1;}
-  50%{opacity:0.5;}
-}
 </style>
 </head>
 <body>
@@ -549,15 +497,9 @@ body{
 <main class="card-shell">
   <!-- CABECERA CON LOGO VECTORIAL COMPLETO EN GRANDE -->
   <header class="brand-header">
-    <div class="top-bar-meta">
-      <span class="status-chip">
-        <span class="dot"></span>
-        Diagnóstico Disponible
-      </span>
-      <button type="button" class="share-pill" onclick="shareCard()" title="Compartir tarjeta">
-        <i class="fa-solid fa-arrow-up-from-bracket"></i>
-      </button>
-    </div>
+    <button type="button" class="share-pill" onclick="shareCard()" title="Compartir tarjeta">
+      <i class="fa-solid fa-arrow-up-from-bracket"></i>
+    </button>
 
     <div class="logo-stage">
       <!-- Si colocas "logo-artexa.jpg" en la misma carpeta se muestra; si no, queda el SVG completo -->
@@ -627,7 +569,7 @@ body{
     <span class="city-caption" id="viewCiudad">Tampico · Consultoría Digital</span>
   </header>
 
-
+  <section class="card-body">
     <div class="workflow-box">
       <div class="workflow-title">Cómo facilitamos tu operación</div>
       <div class="workflow-steps">
@@ -697,8 +639,8 @@ body{
           <i class="fa-regular fa-copy"></i>
         </button>
       </div>
-
-      
+    </div>
+  </section>
 
   <footer class="card-footer">
     <span><i class="fa-solid fa-location-dot"></i><span id="viewLoc">Tampico, Tamaulipas, México</span></span>
@@ -740,14 +682,10 @@ const CONFIG = {
 // Sincroniza los datos en pantalla al cargar
 (function initCard(){
   document.getElementById('viewCiudad').textContent = CONFIG.ciudad + " · Consultoría Digital";
-  document.getElementById('viewDesc').textContent = CONFIG.descripcion;
   document.getElementById('viewPhone').textContent = CONFIG.telTexto;
   document.getElementById('linkPhone').href = "tel:" + CONFIG.telefono;
   document.getElementById('viewEmail').textContent = CONFIG.email;
   document.getElementById('linkEmail').href = "mailto:" + CONFIG.email;
-  document.getElementById('viewWeb').textContent = CONFIG.sitioWeb.replace(/^https?:\/\/(www\.)?/, '');
-  document.getElementById('linkWeb').href = CONFIG.sitioWeb;
-  document.getElementById('linkWebBtn').href = CONFIG.sitioWeb;
   document.getElementById('viewLoc').textContent = CONFIG.ubicacion;
 
   const waMsg = encodeURIComponent("Hola Artexa Tampico, me gustaría agendar una sesión de diagnóstico para analizar y automatizar procesos en mi negocio.");
@@ -757,7 +695,7 @@ const CONFIG = {
   document.getElementById('qrImage').src = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=" + encodeURIComponent(qrUrl);
 })();
 
-// Genera y descarga el archivo .vcf sin necesitar servidor PHP
+// Genera y descarga el archivo .vcf
 function downloadVCard(){
   const vcf = [
     "BEGIN:VCARD",
@@ -767,7 +705,6 @@ function downloadVCard(){
     "TITLE:" + CONFIG.tagline,
     "TEL;TYPE=WORK,VOICE:" + CONFIG.telefono,
     "EMAIL:" + CONFIG.email,
-    "URL:" + CONFIG.sitioWeb,
     "ADR;TYPE=WORK:;;" + CONFIG.ubicacion,
     "NOTE:" + CONFIG.descripcion,
     "END:VCARD"
